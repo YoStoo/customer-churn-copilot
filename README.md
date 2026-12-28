@@ -139,7 +139,18 @@ From the winning XGBoost model's feature importances:
 
 ## 6. Demo
 
-*(Demo walkthrough recording showing a high-risk customer query, a low-risk customer query, and incomplete/out-of-scope edge cases will be linked here prior to final submission.)*
+Watch the end-to-end walkthrough of the live Streamlit app, powered by Claude and the trained `xgb_tuned_regularized` model:
+
+- **Demo video (MP4, 46 seconds, 1280×720):** [demo/demo.mp4](demo/demo.mp4)
+
+What the demo covers:
+1. **High-risk natural-language query:** A plain-English description of a customer who joined 4 months ago on a month-to-month fiber optic plan, paying $95/month by electronic check, with no tech support or online security. The app returns **78.6% High Risk**, the explanation, retention actions, caveats, and the expanded parsed features and defaulted optional fields.
+2. **Incomplete query:** *"Will Sarah cancel?"* asks clarifying questions and does not run the model.
+3. **Out-of-scope query:** *"What is the weather in Indianapolis tomorrow?"* gets a polite scope notice and an example telecom churn question. The model is not invoked.
+
+![Customer Churn Copilot live high-risk prediction](demo/high_risk_demo.png)
+
+![Out-of-scope query handled politely](demo/edge_case_demo.png)
 
 ## 7. Reflection
 

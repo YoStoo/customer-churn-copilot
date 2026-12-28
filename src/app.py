@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import streamlit as st
+
+# Allow `streamlit run src/app.py` from the repo root (Streamlit puts src/ on sys.path, not the project root).
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 from src.llm_interface import CustomerChurnCopilot
 
@@ -13,6 +19,21 @@ st.set_page_config(
     page_title="Customer Churn Copilot",
     page_icon="📡",
     layout="wide",
+)
+
+st.markdown(
+    """
+    <style>
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] > div {
+        font-size: 1.45rem !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        white-space: normal !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 EXAMPLE_QUERIES = {

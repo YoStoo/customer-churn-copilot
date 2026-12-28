@@ -19,7 +19,7 @@ from src.preprocess import (
     build_inference_dataframe,
 )
 
-load_dotenv()
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[1] / ".env", override=True)
 
 CORE_FEATURES = {"tenure", "Contract", "MonthlyCharges", "InternetService"}
 
