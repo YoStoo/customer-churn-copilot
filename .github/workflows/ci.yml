@@ -1,0 +1,36 @@
+name: CI & Docker Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t customer-churn-copilot .
+
+      - name: Verify pytest inside container
+        run: |
+          docker run --rm -v "$PWD/tests:/app/tests" -v "$PWD/pytest.ini:/app/pytest.ini" \
+            customer-churn-copilot pytest tests/ -v
+
+      - name: Verify Streamlit container starts and passes healthcheck
+        run: |
+          docker run -d --name churn-app -p 8501:8501 customer-churn-copilot
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8501/_stcore/health | grep -q ok; then
+              echo "Streamlit container healthcheck passed!"
+              docker rm -f churn-app
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs churn-app
+          docker rm -f churn-app
+          exit 1
