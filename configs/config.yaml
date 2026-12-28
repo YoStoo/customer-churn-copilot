@@ -1,0 +1,114 @@
+# Customer Churn Copilot — Training & Experiment Configuration
+data:
+  dataset_name: "IBM Telco Customer Churn"
+  dataset_version: "1.0"
+  source_urls:
+    - "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
+    - "https://raw.githubusercontent.com/blastchar/telco-customer-churn/master/WA_Fn-UseC_-Telco-Customer-Churn.csv"
+  raw_path: "data/raw/telco_churn.csv"
+  id_column: "customerID"
+  target_column: "Churn"
+  positive_label: "Yes"
+  test_size: 0.2
+  random_state: 42
+  stratify: true
+
+preprocessing:
+  numeric_features:
+    - "tenure"
+    - "MonthlyCharges"
+    - "TotalCharges"
+  categorical_features:
+    - "gender"
+    - "SeniorCitizen"
+    - "Partner"
+    - "Dependents"
+    - "PhoneService"
+    - "MultipleLines"
+    - "InternetService"
+    - "OnlineSecurity"
+    - "OnlineBackup"
+    - "DeviceProtection"
+    - "TechSupport"
+    - "StreamingTV"
+    - "StreamingMovies"
+    - "Contract"
+    - "PaperlessBilling"
+    - "PaymentMethod"
+  total_charges_blank_strategy: "zero" # Blank TotalCharges correspond to brand-new customers with tenure == 0
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "telco-customer-churn"
+  primary_metric: "roc_auc"
+
+artifacts:
+  best_model_path: "models/best_model.joblib"
+  metadata_path: "models/model_metadata.json"
+
+# 6 distinct runs across 3 model families (Logistic Regression, Random Forest, XGBoost)
+models:
+  - run_name: "logreg_baseline_l2"
+    model_type: "logistic_regression"
+    params:
+      C: 1.0
+      max_iter: 1000
+      class_weight: null
+      solver: "lbfgs"
+      random_state: 42
+
+  - run_name: "logreg_balanced_reg"
+    model_type: "logistic_regression"
+    params:
+      C: 0.25
+      max_iter: 1000
+      class_weight: "balanced"
+      solver: "lbfgs"
+      random_state: 42
+
+  - run_name: "rf_default_depth"
+    model_type: "random_forest"
+    params:
+      n_estimators: 200
+      max_depth: 10
+      min_samples_leaf: 4
+      class_weight: null
+      random_state: 42
+      n_jobs: -1
+
+  - run_name: "rf_balanced_tuned"
+    model_type: "random_forest"
+    params:
+      n_estimators: 300
+      max_depth: 8
+      min_samples_leaf: 6
+      class_weight: "balanced"
+      random_state: 42
+      n_jobs: -1
+
+  - run_name: "xgb_baseline"
+    model_type: "xgboost"
+    params:
+      n_estimators: 200
+      max_depth: 4
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_lambda: 1.0
+      scale_pos_weight: 1.0
+      random_state: 42
+      eval_metric: "logloss"
+
+  - run_name: "xgb_tuned_regularized"
+    model_type: "xgboost"
+    params:
+      n_estimators: 300
+      max_depth: 3
+      learning_rate: 0.03
+      subsample: 0.85
+      colsample_bytree: 0.75
+      min_child_weight: 5
+      reg_lambda: 2.0
+      scale_pos_weight: 1.5
+      random_state: 42
+      eval_metric: "logloss"
