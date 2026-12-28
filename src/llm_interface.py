@@ -81,17 +81,17 @@ class AnthropicClient:
         from anthropic import Anthropic
 
         self.provider_name = "anthropic"
-        self.model_name = model or os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest")
+        self.model_name = model or os.getenv("ANTHROPIC_MODEL", "claude-haiku-4-5-20251001")
         self._client = Anthropic(api_key=api_key)
 
     def complete(self, system_prompt: str, user_prompt: str, temperature: float = 0.0) -> str:
-        resp = self._client.messages.create(
-            model=self.model_name,
-            max_tokens=700,
-            temperature=temperature,
-            system=system_prompt,
-            messages=[{"role": "user", "content": user_prompt}],
-        )
+        kwargs = {
+            "model": self.model_name,
+            "max_tokens": 700,
+            "system": system_prompt,
+            "messages": [{"role": "user", "content": user_prompt}],
+        }
+        resp = self._client.messages.create(**kwargs)
         parts = [block.text for block in resp.content if getattr(block, "type", None) == "text"]
         return "\n".join(parts).strip()
 
