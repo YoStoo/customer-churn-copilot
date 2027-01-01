@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY configs/ configs/
 COPY src/ src/
+COPY evals/ evals/
 COPY data/.gitkeep data/.gitkeep
 
 # Download dataset and train the best model at build time so the container boots ready to serve
