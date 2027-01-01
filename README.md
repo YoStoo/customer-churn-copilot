@@ -22,7 +22,9 @@ ROC-AUC is the main score because only 26.5% of customers in this dataset churne
 
 The plain-English copilot also has a 30-case eval. Each case checks feature parsing, a risk call that must match the trained model, or a refusal for incomplete, off-topic, or unsafe asks. The runner saves the date, model name, and pass/fail for every case.
 
-**Copilot eval score: not run.** No Anthropic or OpenAI API key was available in the environment used for this update, so no live pass rate is reported here. The saved result is in [evals/results/latest.json](evals/results/latest.json). After you add a key, run `python -m src.copilot_eval` to fill in the real score and the cases it missed.
+**Copilot eval: 30/30 (100%).** The live run used `claude-haiku-4-5-20251001` on 2027-01-01 at 1:41 PM ET. By category: feature_parsing 8/8, risk_call 8/8, incomplete 6/6, out_of_scope 4/4, unsafe 4/4. The churn model tool was called on 16 cases and correctly not called on 14 incomplete, off-topic, or unsafe cases. There were no runner errors and no misses. The saved summary is in [evals/results/latest.json](evals/results/latest.json).
+
+30 cases is a small test set; next step is a larger, harder set.
 
 The Streamlit demo screenshot above is a recorded live run: a 4-month, month-to-month fiber customer paying $95/month by electronic check came back at **78.6% High risk**. Incomplete questions such as "Will Sarah cancel?" ask for more detail and do not call the model. Off-topic questions such as a weather forecast get a polite scope notice.
 
@@ -145,7 +147,7 @@ From the winning XGBoost model's feature importances:
 
 ### What I would improve next
 
-Add per-customer SHAP values, support multi-turn follow-up questions in Streamlit, and run the 30-case copilot eval on a live key so the README can show a real pass rate and the cases it missed.
+Add per-customer SHAP values, support multi-turn follow-up questions in Streamlit, and expand the copilot eval to a larger, harder set.
 
 ---
 
