@@ -222,9 +222,9 @@ def identify_customer_drivers(features: dict[str, Any]) -> list[str]:
     tenure = features.get("tenure")
     if isinstance(tenure, (int, float)):
         if tenure <= 6:
-            drivers.append(f"Short tenure ({tenure} months — early-lifecycle churn risk is elevated)")
+            drivers.append(f"Short tenure ({tenure} months: early-lifecycle churn risk is elevated)")
         elif tenure >= 36:
-            drivers.append(f"Long tenure ({tenure} months — established customer loyalty)")
+            drivers.append(f"Long tenure ({tenure} months: established customer loyalty)")
 
     internet = features.get("InternetService")
     if internet == "Fiber optic":
@@ -392,7 +392,7 @@ class CustomerChurnCopilot:
         if intent == "out_of_scope":
             msg = parsed["clarifying_message"] or (
                 "I'm specifically built to estimate telecom customer churn risk and can't help with unrelated topics. "
-                "Try describing a customer instead — for example: "
+                "Try describing a customer instead, for example: "
                 "'Customer has been with us 4 months on a month-to-month fiber optic plan paying $95/mo with no tech support.'"
             )
             return CopilotResponse(

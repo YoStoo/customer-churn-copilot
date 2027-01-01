@@ -18,6 +18,7 @@ jobs:
       - name: Verify pytest inside container
         run: |
           docker run --rm -v "$PWD/tests:/app/tests" -v "$PWD/pytest.ini:/app/pytest.ini" \
+            -v "$PWD/evals:/app/evals" \
             customer-churn-copilot pytest tests/ -v
 
       - name: Verify Streamlit container starts and passes healthcheck

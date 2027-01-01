@@ -127,7 +127,7 @@ def test_guardrail_blocks_under_specified_in_scope_prediction() -> None:
     )
     copilot = CustomerChurnCopilot(llm_client=stub)
 
-    res = copilot.ask("Female customer — will she churn?")
+    res = copilot.ask("Female customer, will she churn?")
 
     assert res.intent == "incomplete"
     assert res.model_invoked is False

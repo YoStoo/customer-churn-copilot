@@ -1,4 +1,4 @@
-# Customer Churn Copilot — Training & Experiment Configuration
+# Customer Churn Copilot: Training and Experiment Configuration
 data:
   dataset_name: "IBM Telco Customer Churn"
   dataset_version: "1.0"

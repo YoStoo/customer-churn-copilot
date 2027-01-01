@@ -19,6 +19,9 @@ models/*.json
 mlruns/
 mlartifacts/
 
+# Dated eval dumps; latest.json is the committed summary
+evals/results/20*.json
+
 # OS / IDE
 .DS_Store
 .vscode/
